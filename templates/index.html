@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="contenedor">
+    <section class="catalogo">
+        <h2>Nuestros Productos</h2>
+        <div id="contenedor-productos" class="grid-productos"></div>
+    </section>
+
+    <aside id="carrito-sidebar" class="carrito-hidden">
+        <div class="carrito-header">
+            <h3>Tu Carrito</h3>
+            <button id="btn-cerrar">❌</button>
+        </div>
+        <div id="items-carrito"></div>
+        <div class="carrito-total">
+            <p>Total: $<span id="total-precio">0</span></p>
+            <button id="btn-pagar" class="btn-block">Proceder al Pago</button>
+        </div>
+    </aside>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

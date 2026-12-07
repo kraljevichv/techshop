@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1><a href="{{ url_for('index') }}" style="text-decoration:none; color:inherit;">TechShop</a></h1>
+            <nav>
+                <!-- Condicional de Flask-Login para mostrar opciones según la sesión -->
+                {% if current_user.is_authenticated %}
+                    <span>Bienvenido, <strong>{{ current_user.username }}</strong></span>
+                    <a href="{{ url_for('logout') }}" style="margin-left: 15px;">Cerrar Sesión</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Iniciar Sesión</a>
+                    <a href="{{ url_for('registro') }}" style="margin-left: 10px;">Registrarse</a>
+                {% endif %}
+                <button id="btn-carrito" style="margin-left:20px;">🛒 Carrito (<span id="cuenta-carrito">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección para mostrar mensajes de alerta (Flash Messages) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="contenedor">
+          {% for category, message in messages %}
+            <div class="alerta alerta-{{ category }}" style="padding:10px; background:#fecaca; color:#b91c1c; border-radius:5px; width:100%;">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    <!-- Aquí se inyectará el contenido de las otras páginas -->
+    {% endblock %}
+</body>
+</html>
